@@ -1,21 +1,30 @@
 # Stig för iPhone
 
-Personlig GPS-turdagbok med bakgrundsinspelning, topografisk karta, snowboardstatistik och GPX. Kräver iOS 17 eller senare.
+Personlig GPS-turdagbok för vandring, snowboard och andra turer. Kräver iOS 17 eller senare. Topografisk karta, höjdprofil, sträcka, stigning, negativa höjdmeter och maxfart med markerad mätsträcka. Inspelningen är konfigurerad för bakgrund och låst skärm.
 
-## Hämta appen
+## Nytt: karta på låsskärmen
 
-1. Öppna fliken **Actions** och välj senaste gröna körningen av **Bygg Stig för iPhone**.
-2. Hämta artefakten **Stig-iPhone** och packa upp dess ZIP. Installationsfilen heter **Stig.ipa**.
-3. Installera SideStore på din iPhone med hjälp av Windows enligt [SideStores guide](https://docs.sidestore.io/docs/installation/install.html).
-4. Med Wi-Fi och LocalDevVPN aktiverade: öppna SideStore, välj **My Apps → +** och välj IPA-filen.
-5. Starta Stig utomhus, tillåt Exakt plats och prova först en kort tur med låst skärm.
+Version 0.3.0 innehåller en Live Activity med komprimerad topografisk närkarta, senaste position och statistik. Slå på **Karta på låsskärmen** i Stig och starta en tur med appen öppen. Tillåt Liveaktiviteter under Inställningar → Stig. Kortet visas automatiskt under inspelningen; det är ingen vanlig widget att lägga till manuellt.
 
-Förnya både SideStore och Stig före sju dagar. Det kan göras på telefonen via Wi-Fi; datorn behövs normalt bara för första installationen. Turer lagras lokalt och flyttas till/från webbappen via GPX.
+Statistik skickas tidigast var 15:e sekund och kartbild tidigast var 30:e sekund när GPS-fixar kommer. Kartans klockslag visar bildens senaste position. Utan internet används en märkt spåröversikt eller den tidigare kartbilden. Tryck på kortet för att öppna inspelningssidan i appen. iOS bestämmer när uppdateringar visas och kan avsluta kortet efter åtta timmar. Inspelningen påverkas inte av att kortet försvinner.
 
-## Källkod och bygge
+Kartbilden skickas direkt i ActivityKit-uppdateringen inom dess storleksgräns. Inga App Groups, Apple-certifikat, pushserver eller betalt utvecklarkonto behövs i byggflödet. Funktionen är en testversion; faktisk visning, uppdatering och SideStore-signering behöver provas på fysisk iPhone.
 
-Hela projektet finns i **Stig-iPhone-projekt.zip**, inklusive Swift-filer, Xcode-projekt, 17 tester och **INSTALLERA-WINDOWS.md**. Byggflödet packar upp paketet på en standardrunner med macOS, kör testerna och bygger en osignerad IPA för SideStore. Apple-lösenord och certifikat behövs inte hos GitHub. Byggflödet körs bara i publika repo.
+## Hämta och installera
 
-Nedför summerar alla nedförsdelar. Fallhöjd är högsta minus lägsta utjämnade höjd. Maxhastighet är högsta GPS-snitt över minst fem sekunder; mätsträckan och en markör visas på kartan.
+1. Öppna **Actions** och välj den senaste gröna körningen av **Bygg Stig för iPhone**.
+2. Hämta artefakten **Stig-iPhone**, packa upp ZIP-filen och välj `Stig.ipa`.
+3. Installera SideStore via Windows enligt [SideStores guide](https://docs.sidestore.io/docs/installation/install.html).
+4. Med Wi-Fi och LocalDevVPN aktiva: välj **SideStore → My Apps → +** och IPA-filen. **Behåll widgettillägget** om SideStore frågar.
+5. Installera som uppdatering av Stig. Avinstallera inte den gamla appen eftersom turerna sparas lokalt. Exportera gärna viktiga turer till GPX först.
+6. Starta en kort provtur utomhus, tillåt Exakt plats och lås skärmen. Kontrollera kartbildens klockslag, statistik, paus, fortsätt och spara.
 
-En grön byggning visar att kompilering och modelltesterna lyckades. Verklig GPS, låst skärm och batteriförbrukning måste provas på en fysisk iPhone. Svep inte bort Stig från appväxlaren under en tur. Säkerhetskopiera viktiga turer med GPX.
+Förnya både SideStore och Stig före sju dagar via telefonen med Wi-Fi. Tillägget kan använda ett extra App-ID hos Apple. Windows behövs normalt vid första SideStore-installationen, och ibland igen om parkopplingen upphör.
+
+## Källkod och verifiering
+
+`Stig-iPhone-projekt.zip` innehåller hela Swift/Xcode-projektet, 21 modelltester, byggskript och `INSTALLERA-WINDOWS.md`. Byggflödet packar upp projektet, kör modelltesterna och bygger båda arm64-binärerna (Stig och StigLive) till en osignerad IPA på en standardrunner med macOS. Flödet körs bara i publika repo.
+
+Testerna täcker bland annat GPS-filter, pauser, höjd/summan nedför, maxfart över minst fem sekunder, GPX, begränsad låsskärmsdata och spåröversiktens segment. Ett grönt bygge verifierar kompilering och modelltester. Det verifierar inte låsskärmens verkliga visning, GPS eller batteriförbrukning på din iPhone. Svep inte bort Stig från appväxlaren under inspelning.
+
+Turerna lagras lokalt; GPX används för säkerhetskopiering och flytt mellan appar. Kartor: © OpenStreetMap, SRTM, OpenTopoMap (CC BY-SA). Kartleverantören tar emot förfrågningar för de kartutsnitt som visas.
